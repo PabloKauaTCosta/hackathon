@@ -89,8 +89,8 @@ def salvar():
         quantidade = int(quantidade)
         preco = float(preco)
     except ValueError:
-        messagebox.showwarning(
-            "Atenção",
+        messagebox.showerror(
+            "Erro",
             "Quantidade deve ser número inteiro e preço deve usar ponto. Exemplo: 2.50"
         )
         return
@@ -130,6 +130,23 @@ def excluir():
         atualizar_tabela()
         messagebox.showinfo("Sucesso", "Produto excluído com sucesso!")
 
+def verificar_estoque_baixo():
+    produtos = listar_produtos()
+    alerta = []
+
+    for produto in produtos:
+        nome = produto[1]
+        quantidade = produto[3]
+
+        if quantidade < 5:
+            alerta.append(nome)
+
+    if alerta:
+        mensagem = "Produtos com estoque baixo:\n" + "\n".join(alerta)
+        messagebox.showwarning("Estoque baixo", mensagem)
+    else:
+        messagebox.showinfo("Estoque", "Nenhum produto com estoque baixo.")
+        return alerta
 
 frame_botoes = tk.Frame(janela, bg="#f4f6f8")
 frame_botoes.pack(pady=10)
@@ -163,6 +180,14 @@ botao_excluir = tk.Button(
     font=("Arial", 10, "bold")
 )
 botao_excluir.grid(row=0, column=2, padx=5)
+
+botao_estoque = tk.Button(
+    janela,
+    text="Verificar Estoque Baixo",
+    command=verificar_estoque_baixo,
+    width=25
+    )
+botao_estoque.pack(pady=5)
 
 tabela = ttk.Treeview(
     janela,
